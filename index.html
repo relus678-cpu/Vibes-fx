@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Piratage en cours</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: red;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+h1 {
+    font-size: 3em;
+    animation: blink 1s infinite;
+}
+#timer {
+    font-size: 2em;
+    color: white;
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>PIRATAGE EN COURS</h1>
+<div id="timer">02:00</div>
+
+<script>
+let time = 120;
+const timer = document.getElementById("timer");
+
+const interval = setInterval(() => {
+    let min = Math.floor(time / 60);
+    let sec = time % 60;
+    timer.textContent =
+        String(min).padStart(2, '0') + ":" +
+        String(sec).padStart(2, '0');
+    time--;
+    if (time < 0) {
+        clearInterval(interval);
+        document.body.innerHTML =
+            "<h1 style='color:lime'>TERMINÉ</h1>";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
